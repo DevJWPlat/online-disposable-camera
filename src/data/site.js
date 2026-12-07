@@ -4,6 +4,7 @@ export const navItems = [
   ['How it works', '#how-it-works'],
   ['Pricing', '#pricing'],
   ['FAQ', '#faq'],
+  ['Try it live', '/try'],
 ]
 
 export const themeCards = [

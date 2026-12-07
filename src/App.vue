@@ -2,6 +2,7 @@
 import SiteHeader from '@/components/SiteHeader.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import HowItWorksBanner from '@/components/HowItWorksBanner.vue'
+import InteractiveDemoSection from '@/components/InteractiveDemoSection.vue'
 import ThemesSection from '@/components/ThemesSection.vue'
 import CustomThemesSection from '@/components/CustomThemesSection.vue'
 import BothSidesSection from '@/components/BothSidesSection.vue'
@@ -22,6 +23,7 @@ const SHOW_COMING_SOON = false
     <SiteHeader /> 
     <HeroSection />
     <HowItWorksBanner />
+    <InteractiveDemoSection />
     <ThemesSection />
     <CustomThemesSection />
     <BothSidesSection />

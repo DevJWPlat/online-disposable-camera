@@ -2,15 +2,11 @@
 import PhoneFrame from '@/components/PhoneFrame.vue'
 import { startUrl } from '@/data/site.js'
 
-function scrollTo(id) {
-  document.querySelector(id)?.scrollIntoView({ behavior: 'smooth' })
-}
-
 const heroFeatures = [
-  ['fa-regular fa-camera', '25 photos', 'per guest'],
-  ['fa-regular fa-mobile-screen-button', 'iPhone & Android', 'works on both'],
-  ['fa-regular fa-link', 'No app', 'scan and shoot'],
-  ['fa-regular fa-lock', 'Private', 'event gallery'],
+  ['fa-regular fa-camera', '25 shots', 'per guest'],
+  ['fa-solid fa-ban', 'No retakes', 'every shot counts'],
+  ['fa-regular fa-mobile-screen-button', 'No app', 'scan and shoot'],
+  ['fa-regular fa-lock', 'Private gallery', 'reveal when ready'],
 ]
 </script>
 
@@ -19,14 +15,19 @@ const heroFeatures = [
     <div class="wrapper hero-grid">
       <div class="hero-copy">
         <p class="hero-eyebrow">CAPTURE THE REAL MOMENTS</p>
-        <h1>Disposable camera vibes.</h1>
-        <p class="hero-sub">No app download required.</p>
-        <p class="hero-text">Give your guests a simple way to capture your event. They scan a QR code, take their photos, and you get a private gallery to relive every moment.</p>
+        <h1 class="hero-title">
+          <span class="hero-title-main">Disposable cameras.</span>
+          <span class="hero-title-accent">On everyone's phone.</span>
+        </h1>
+        <p class="hero-sub">Limited shots. One big reveal.</p>
+        <p class="hero-text">Guests scan your QR code and get 25 shots each. No app to download, no previews and no retakes. Every photo goes into your private event gallery, ready to reveal whenever you choose.</p>
 
         <div class="hero-actions">
-          <a class="btn-primary" :href="startUrl()" target="_blank" rel="noopener">Get started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-          <button class="btn-secondary" type="button" @click="scrollTo('#themes')">View themes</button>
+          <a class="btn-primary" :href="startUrl()" target="_blank" rel="noopener">Create your event <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <a class="btn-secondary" href="/try"><i class="fa-solid fa-camera" aria-hidden="true"></i> Try the camera</a>
         </div>
+
+        <p class="hero-demo-note">5 free shots. No sign-up required.</p>
 
         <ul class="hero-features">
           <li v-for="feature in heroFeatures" :key="feature[1]">
@@ -36,16 +37,16 @@ const heroFeatures = [
         </ul>
       </div>
 
-      <div class="hero-stage" aria-label="Example disposable cameras: a ready-made wedding theme and a custom hen do design">
+      <div class="hero-stage" aria-label="Example event cameras: a ready-made camera screen and a custom hen do design">
         <div class="hero-phone hero-phone--back">
           <PhoneFrame src="/showcase/sophie-landing.png" url="sophies-last-rodeo.party" alt="Sophie's Last Rodeo custom camera" />
         </div>
         <div class="hero-phone hero-phone--front">
-          <PhoneFrame src="/theme-screens/classic-editorial.png" url="olivia-and-james.onlinedisposablecamera.co.uk" alt="Olivia and James's wedding camera" />
+          <PhoneFrame src="/showcase/classic-editorial-camera.png" url="olivia-and-james.onlinedisposablecamera.co.uk" alt="Camera screen with shutter button and remaining shots for Olivia and James's wedding" />
         </div>
 
         <p class="hero-note hero-note--left" aria-hidden="true">
-          Different themes,<br />same great experience.
+          A real camera,<br />right on your phone.
           <svg viewBox="0 0 65.2 43.7"><path d="M1.2.7c1.5,11.6,7.3,23.2,17.5,29.1,5.9,3.4,12.9,4.8,19.8,4.4,7.7-.4,15.2-2.8,22.4-5.4-3.3-1.3-6.6-2.6-10-3.9-.6-.2-1.4-.6-1.4-1.3,0-.6.5-1.1,1.1-1.2s1.2,0,1.7.2c4.4,1.4,8.8,3.1,12.9,5.2-1.2,5.1-3,10.1-5.5,14.7-.3.5-.6,1.1-1.2,1.3-.8.2-1.5-.5-1.6-1.3s.2-1.5.4-2.2c1.3-3.2,2.6-6.3,4.2-9.3-6.3,3.2-13,5.7-20,6.6s-14.3.2-20.7-2.7c-6.4-2.9-11.7-8-15.3-14.1-1.9-3.3-3.4-7-4.3-10.7S.5,6.3.3,4.4,0,2.4,0,1.5c0-.2,0-.5,0-.7s.1-.4.3-.5S1.1-.1,1.2,0c0,.2,0,.4,0,.6Z"/></svg>
         </p>
         <p class="hero-note hero-note--right" aria-hidden="true">
@@ -73,18 +74,33 @@ const heroFeatures = [
   margin: 0;
   max-width: 640px;
   font-family: 'Manrope', sans-serif;
-  font-size: clamp(50px, 6.6vw, 98px);
+  font-size: clamp(48px, 5.65vw, 84px);
   font-weight: 800;
   line-height: .9;
   letter-spacing: -0.06em;
   text-wrap: balance;
 }
 
+/* Give the core idea the largest type; use the brand colour for the payoff. */
+.hero-title-main { display: block; }
+.hero-title-accent {
+  display: block;
+  margin-top: 15px;
+  color: #7437ff;
+  font-size: clamp(32px, 3.1vw, 48px);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
 .hero-sub {
-  margin: 14px 0 0;
-  font-size: clamp(26px, 3.1vw, 48px);
-  line-height: 1.05;
-  letter-spacing: -0.04em;
+  margin: 20px 0 0;
+  color: #242121;
+  font-size: clamp(21px, 2.1vw, 29px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
 }
 
 .hero-text { margin: 26px 0 0; max-width: 560px; color: #5f5b56; font-size: clamp(16px, 1.4vw, 19px); line-height: 1.6; }
@@ -110,11 +126,16 @@ const heroFeatures = [
 .btn-secondary { border: 2px solid rgba(16, 16, 16, .2); background: transparent; color: #101010; }
 .btn-secondary:hover { transform: translateY(-2px); border-color: #101010; }
 
+.hero-demo-note { margin: 12px 0 0; color: #68645f; font-size: 13px; }
+
 .hero-features {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
-  margin: 56px 0 0;
+  /* Size items to their content, then space the gaps evenly. */
+  grid-template-columns: repeat(4, max-content);
+  justify-content: space-between;
+  column-gap: 16px;
+  row-gap: 20px;
+  margin: 44px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -162,10 +183,18 @@ const heroFeatures = [
 .hero-note--right { right: -10px; bottom: -72px; width: 230px; text-align: right; transform: rotate(-5deg); }
 .hero-note--right svg { margin: 0 0 6px auto; margin-right: 110px; transform: rotate(-4deg); }
 
+/* Two even columns before the content-sized desktop items become cramped. */
+@media (max-width: 1400px) {
+  .hero-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+    column-gap: 24px;
+  }
+}
+
 @media (max-width: 1200px) {
   .hero-phone { --phone-height: 500px; }
   .hero-stage { height: 580px; }
-  .hero-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-note--left { left: -60px; }
 }
 
@@ -179,6 +208,13 @@ const heroFeatures = [
 
 @media (max-width: 620px) {
   .hero { padding: 36px 0 60px; }
+  .hero h1 { font-size: clamp(42px, 10vw, 56px); }
+  .hero-title-accent {
+    margin-top: 12px;
+    font-size: clamp(29px, 7.2vw, 38px);
+    white-space: normal;
+  }
+  .hero-sub { margin-top: 16px; font-size: clamp(21px, 5.5vw, 27px); }
   .hero-actions { flex-direction: column; }
   .btn-primary, .btn-secondary { width: 100%; }
   .hero-features { gap: 18px 14px; margin-top: 40px; }

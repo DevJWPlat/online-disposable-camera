@@ -32,8 +32,8 @@ onBeforeUnmount(() => {
       </a>
   
       <div class="header-actions ml-auto flex items-center gap-[32px]">
-        <nav class="site-nav flex items-center gap-[28px] text-[14px] font-semibold max-[980px]:hidden" aria-label="Primary navigation">
-          <a v-for="item in navItems" :key="item[0]" class="transition-opacity hover:opacity-50" :href="item[1]">{{ item[0] }}</a>
+        <nav class="site-nav flex items-center gap-[28px] text-[14px] font-semibold" aria-label="Primary navigation">
+          <a v-for="item in navItems" :key="item[0]" class="transition-opacity hover:opacity-50" :class="{ 'demo-nav-link': item[1] === '/try' }" :href="item[1]">{{ item[0] }}</a>
         </nav>
   
         <div class="header-buttons">
@@ -59,7 +59,7 @@ onBeforeUnmount(() => {
         
       </div>
       <nav class="mt-[22px] flex flex-col">
-        <a v-for="item in navItems" :key="item[0]" class="border-b border-black/10 py-[22px] text-[clamp(30px,7vw,52px)] font-bold tracking-[-0.04em]" :href="item[1]" @click="closeMobileMenu">{{ item[0] }}</a>
+        <a v-for="item in navItems" :key="item[0]" class="border-b border-black/10 py-[22px] text-[clamp(30px,7vw,52px)] font-bold tracking-[-0.04em]" :class="{ 'demo-nav-link': item[1] === '/try' }" :href="item[1]" @click="closeMobileMenu">{{ item[0] }}</a>
       </nav>
       <div class="menu-buttons">
         <a class="menu-btn menu-btn--outline" :href="appUrl" target="_blank" rel="noopener">Sign in</a>
@@ -97,7 +97,13 @@ onBeforeUnmount(() => {
 
 /* Tablets and large phones: only Get started in the header (Sign in lives
    in the menu), made a little smaller so everything fits on one line. */
-@media (max-width: 980px) {
+.demo-nav-link { color: #7437ff; white-space: nowrap; }
+.mobile-menu { overflow-y: auto; }
+.mobile-menu nav { flex-shrink: 0; }
+.menu-buttons { flex-shrink: 0; padding-top: 20px; }
+@media (max-width: 1240px) {
+  .site-nav { display: none; }
+  .menu-toggle { display: block; }
   .header-btn--outline { display: none; }
 }
 @media (max-width: 620px) {

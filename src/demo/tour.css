@@ -1,0 +1,20 @@
+.odc-tour-launch { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding:16px; margin-top:20px; background:#19171d; border:1px solid #7437ff66; border-radius:12px; }
+.odc-tour-launch strong { font-size:15px; }
+.odc-tour-launch strong i { color:#b99aff; margin-right:5px; }
+.odc-tour-launch p { font-size:13px; color:#b9b5c5; margin:5px 0 0; }
+.odc-tour { position:relative; scroll-margin-top:20px; color:#fff; background:#211a30; border:1px solid #a77aff; border-radius:14px; padding:18px; margin:0 0 24px; box-shadow:0 8px 25px #0003; }
+.odc-tour__top,.odc-tour__actions,.odc-tour__actions>div { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+.odc-tour__top>span { color:#c3aaff; font-size:11px; font-weight:800; letter-spacing:.08em; }
+.odc-admin .odc-tour__top button { min-width:44px; padding:8px; }
+.odc-tour__progress { display:flex; gap:4px; margin:9px 0 15px; }
+.odc-tour__progress span { flex:1; height:3px; border-radius:4px; background:#ffffff25; }
+.odc-tour__progress .is-complete { background:#b99aff; }
+.odc-tour h2:focus { outline:none; }
+.odc-tour h2:focus-visible { outline:2px solid #c3aaff; outline-offset:4px; }
+.odc-tour p { color:#d5cce5; font-size:14px; margin:10px 0 16px; }
+.odc-admin .odc-tour__actions>button { background:transparent; border-color:transparent; color:#c3aaff; padding-inline:6px; }
+.odc-tour__pointer { position:absolute; bottom:-15px; left:24px; display:grid; place-items:center; width:30px; height:30px; border-radius:50%; background:#7437ff; color:white; border:1px solid #a77aff; pointer-events:none; }
+.odc-tour-invite,.odc-tour-setting { display:flex; flex-direction:column; min-width:0; }
+.odc-tour-invite>.odc-admin__card,.odc-tour-setting>.odc-admin__card { flex:1; }
+.odc-admin[data-active-tour=stats] [data-tour=stats],.odc-admin[data-active-tour=gallery-content] [data-tour=gallery-content],.odc-admin[data-active-tour=downloads] .odc-gallery__toolbar,.odc-admin[data-active-tour=downloads] .odc-gallery__selection,.odc-admin[data-active-tour=downloads] .odc-gallery__download,.odc-admin[data-active-tour=downloads] .odc-gallery__empty,.odc-admin[data-active-tour=reveal] [data-tour=reveal],.odc-admin[data-active-tour=sharing] [data-tour=sharing],.odc-admin[data-active-tour=invite] [data-tour=invite],.odc-admin[data-active-tour=create] [data-tour=create] { outline:2px solid #a77aff; outline-offset:4px; border-radius:12px; }
+@media(max-width:650px){ .odc-tour-launch>button { width:100%; } .odc-tour { padding:14px; } .odc-tour__actions>div { margin-left:auto; } .odc-admin .odc-tour__actions button { font-size:12px; padding-inline:9px; } }

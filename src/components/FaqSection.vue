@@ -27,6 +27,15 @@ function toggle(index) {
               <button type="button" @click="startEnquiry({})">Ask a question <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
             </div>
           </div>
+
+          <div class="faq-ask faq-ask--desktop faq-try">
+            <i class="fa-solid fa-camera" aria-hidden="true"></i>
+            <div>
+              <strong>Want to try it for yourself?</strong>
+              <p>Take five free photos, explore your gallery and try the organiser dashboard. No sign-up needed.</p>
+              <a href="/try">Try the camera <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+          </div>
         </aside>
 
         <div class="faq-list">
@@ -54,6 +63,15 @@ function toggle(index) {
               <strong>Still got a question?</strong>
               <p>Send it over and I’ll get back to you within 3 working days.</p>
               <button type="button" @click="startEnquiry({})">Ask a question <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+            </div>
+          </div>
+
+          <div class="faq-ask faq-ask--mobile faq-try">
+            <i class="fa-solid fa-camera" aria-hidden="true"></i>
+            <div>
+              <strong>Want to try it for yourself?</strong>
+              <p>Take five free photos, explore your gallery and try the organiser dashboard. No sign-up needed.</p>
+              <a href="/try">Try the camera <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
             </div>
           </div>
         </div>
@@ -98,7 +116,10 @@ function toggle(index) {
 .faq-ask strong { display: block; font-family: 'Manrope', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
 .faq-ask p { margin: 6px 0 0; color: #68645f; font-size: 14px; line-height: 1.55; }
 
-.faq-ask button {
+.faq-try { margin-top: 16px; }
+
+.faq-ask button,
+.faq-ask a {
   display: inline-flex;
   margin-top: 14px;
   align-items: center;
@@ -109,10 +130,11 @@ function toggle(index) {
   color: #7437ff;
   font-size: 14px;
   font-weight: 700;
+  text-decoration: none;
 }
 
-.faq-ask button i { transition: transform 180ms ease; }
-.faq-ask button:hover i { transform: translateX(4px); }
+.faq-ask button i, .faq-ask a i { transition: transform 180ms ease; }
+.faq-ask button:hover i, .faq-ask a:hover i { transform: translateX(4px); }
 
 .faq-list { border-top: 1px solid rgba(16, 16, 16, .1); }
 .faq-item { border-bottom: 1px solid rgba(16, 16, 16, .1); }
