@@ -1,6 +1,6 @@
 <script setup>
 import { useDemoCamera } from './useDemoCamera.js'
-const { videoRef, canvasRef, remainingCounter, uploading, loading, error, captureFlash, captureConfirmed, flashEnabled, cameraStarting, cameraReady, cameraError, isFrontCamera, startCamera, switchCamera, toggleFlash, takePicture } = useDemoCamera()
+const { videoRef, canvasRef, remainingCounter, uploading, loading, error, captureFlash, captureConfirmed, flashEnabled, cameraStarting, cameraSwitching, cameraReady, cameraError, isFrontCamera, startCamera, switchCamera, toggleFlash, takePicture } = useDemoCamera()
 </script>
 <template>
   <section class="demo-camera" aria-label="Demo camera">
@@ -12,7 +12,7 @@ const { videoRef, canvasRef, remainingCounter, uploading, loading, error, captur
       <div class="demo-camera__count"><strong aria-live="polite">{{ remainingCounter }}</strong> SHOTS LEFT</div>
       <a href="/try/gallery" aria-label="View gallery"><i class="fa-solid fa-images" aria-hidden="true"></i></a>
     </header>
-    <div v-if="!cameraReady" class="demo-camera__message">
+    <div v-if="!cameraReady && !cameraSwitching" class="demo-camera__message">
       <i class="fa-solid fa-camera" aria-hidden="true"></i>
       <h1>Ready to shoot?</h1>
       <p>{{ error || cameraError || 'Allow camera access to take your five demo photographs. They stay on this device.' }}</p>
@@ -20,6 +20,7 @@ const { videoRef, canvasRef, remainingCounter, uploading, loading, error, captur
       <a v-else href="/try/camera">Reload camera</a>
       <a class="demo-camera__secondary" href="/try/admin"><span>Explore the organiser demo instead</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
+    <span v-if="cameraSwitching" class="demo-camera__switching" role="status">Switching camera…</span>
     <p v-if="cameraReady && !captureConfirmed && (error || uploading)" class="demo-camera__status" role="status">{{ error || 'Saving to your device…' }}</p>
     <div class="demo-camera__controls">
       <button type="button" :disabled="!cameraReady || uploading" :aria-pressed="flashEnabled" aria-label="Toggle flash" @click="toggleFlash"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>{{ flashEnabled ? 'ON' : 'OFF' }}</span></button>
@@ -59,6 +60,7 @@ const { videoRef, canvasRef, remainingCounter, uploading, loading, error, captur
 .demo-camera__message a.demo-camera__secondary { display:flex; align-items:center; justify-content:center; gap:6px; background:transparent; border:1px solid #ffffff35; font-size:13px; margin-top:10px; }
 .demo-camera__secondary > i { flex-shrink:0; }
 @media (max-width: 799px) { .demo-camera__message a.demo-camera__secondary { font-size:11px; padding-inline:8px; line-height:1.4; } }
+.demo-camera__switching { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); color:#b9b5c5; font-size:13px; pointer-events:none; }
 .demo-camera__status { position:absolute; bottom:135px; left:50%; transform:translateX(-50%); background:#18151f; padding:10px 16px; border-radius:12px; width:max-content; max-width:90%; text-align:center; }
 .demo-camera__confirmation { position:absolute; inset:0; z-index:4; display:grid; place-items:center; pointer-events:none; }
 .demo-camera__confirmation.is-visible { background:#100d1866; animation:demo-capture-in 140ms ease-out; }

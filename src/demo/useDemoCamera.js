@@ -26,6 +26,7 @@ export function useDemoCamera() {
   const flashEnabled = ref(false)
   const hardwareTorchAvailable = ref(false)
   const cameraStarting = ref(false)
+  const cameraSwitching = ref(false)
   const cameraReady = ref(false)
   const cameraError = ref('')
   const facingMode = ref('environment')
@@ -141,9 +142,14 @@ export function useDemoCamera() {
   }
 
   async function switchCamera() {
-    if (cameraStarting.value || uploading.value) return
-    facingMode.value = facingMode.value === 'environment' ? 'user' : 'environment'
-    await startCamera()
+    if (!cameraReady.value || cameraStarting.value || cameraSwitching.value || uploading.value || loading.value || error.value) return
+    cameraSwitching.value = true
+    try {
+      facingMode.value = facingMode.value === 'environment' ? 'user' : 'environment'
+      await startCamera()
+    } finally {
+      cameraSwitching.value = false
+    }
   }
 
   function toggleFlash() {
@@ -251,6 +257,7 @@ export function useDemoCamera() {
     flashEnabled,
     hardwareTorchAvailable,
     cameraStarting,
+    cameraSwitching,
     cameraReady,
     cameraError,
     isFrontCamera,
