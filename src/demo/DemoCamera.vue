@@ -1,6 +1,6 @@
 <script setup>
 import { useDemoCamera } from './useDemoCamera.js'
-const { videoRef, canvasRef, remainingCounter, uploading, loading, error, captureFlash, flashEnabled, cameraStarting, cameraReady, cameraError, isFrontCamera, startCamera, switchCamera, toggleFlash, takePicture } = useDemoCamera()
+const { videoRef, canvasRef, remainingCounter, uploading, loading, error, captureFlash, captureConfirmed, flashEnabled, cameraStarting, cameraReady, cameraError, isFrontCamera, startCamera, switchCamera, toggleFlash, takePicture } = useDemoCamera()
 </script>
 <template>
   <section class="demo-camera" aria-label="Demo camera">
@@ -20,11 +20,17 @@ const { videoRef, canvasRef, remainingCounter, uploading, loading, error, captur
       <a v-else href="/try/camera">Reload camera</a>
       <a class="demo-camera__secondary" href="/try/admin"><span>Explore the organiser demo instead</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
     </div>
-    <p v-if="cameraReady && (error || uploading)" class="demo-camera__status" role="status">{{ error || 'Saving to your device…' }}</p>
+    <p v-if="cameraReady && !captureConfirmed && (error || uploading)" class="demo-camera__status" role="status">{{ error || 'Saving to your device…' }}</p>
     <div class="demo-camera__controls">
       <button type="button" :disabled="!cameraReady || uploading" :aria-pressed="flashEnabled" aria-label="Toggle flash" @click="toggleFlash"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>{{ flashEnabled ? 'ON' : 'OFF' }}</span></button>
       <button type="button" class="demo-camera__shutter" :disabled="!cameraReady || uploading || loading" aria-label="Take photograph" @click="takePicture"><i class="fa-solid fa-camera" aria-hidden="true"></i></button>
       <button type="button" :disabled="!cameraReady || uploading || cameraStarting" aria-label="Switch camera" @click="switchCamera"><i class="fa-solid fa-camera-rotate" aria-hidden="true"></i><span>FLIP</span></button>
+    </div>
+    <div class="demo-camera__confirmation" :class="{ 'is-visible': captureConfirmed }" role="status" aria-live="polite" aria-atomic="true">
+      <div v-if="captureConfirmed" class="demo-camera__confirmation-badge">
+        <span class="demo-camera__confirmation-icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+        <strong>Photo taken</strong>
+      </div>
     </div>
     <div v-if="captureFlash" class="demo-camera__flash" aria-hidden="true"></div>
   </section>
@@ -54,6 +60,13 @@ const { videoRef, canvasRef, remainingCounter, uploading, loading, error, captur
 .demo-camera__secondary > i { flex-shrink:0; }
 @media (max-width: 799px) { .demo-camera__message a.demo-camera__secondary { font-size:11px; padding-inline:8px; line-height:1.4; } }
 .demo-camera__status { position:absolute; bottom:135px; left:50%; transform:translateX(-50%); background:#18151f; padding:10px 16px; border-radius:12px; width:max-content; max-width:90%; text-align:center; }
+.demo-camera__confirmation { position:absolute; inset:0; z-index:4; display:grid; place-items:center; pointer-events:none; }
+.demo-camera__confirmation.is-visible { background:#100d1866; animation:demo-capture-in 140ms ease-out; }
+.demo-camera__confirmation-badge { display:flex; flex-direction:column; align-items:center; gap:10px; background:#18151ff5; border:1px solid #b99aff66; border-radius:20px; padding:20px 30px; color:white; box-shadow:0 8px 32px #0005; }
+.demo-camera__confirmation-icon { display:grid; place-items:center; width:48px; height:48px; border-radius:50%; background:#7437ff; font-size:23px; }
+.demo-camera__confirmation-badge strong { font-size:17px; }
+@keyframes demo-capture-in { from { opacity:0; } to { opacity:1; } }
+@media (prefers-reduced-motion:reduce) { .demo-camera__confirmation.is-visible { animation:none; } }
 .demo-camera__flash { background:white; pointer-events:none; z-index:3; }
 .demo-camera button:focus-visible,.demo-camera a:focus-visible { outline:3px solid #c9afff; outline-offset:4px; }
 @media (orientation:landscape) and (max-height:650px) { .demo-camera__top { right:100px; } .demo-camera__controls { inset:12px 12px 12px auto; flex-direction:column; gap:12px; } .demo-camera__controls .demo-camera__shutter { width:70px;height:70px; } .demo-camera__status { bottom:15px; } .demo-camera__message { max-height:75vh; overflow:auto; } }

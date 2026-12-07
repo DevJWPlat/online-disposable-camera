@@ -22,6 +22,7 @@ export function useDemoCamera() {
   const error = ref('')
   const rollId = ref(null)
   const captureFlash = ref(false)
+  const captureConfirmed = ref(false)
   const flashEnabled = ref(false)
   const hardwareTorchAvailable = ref(false)
   const cameraStarting = ref(false)
@@ -152,6 +153,11 @@ export function useDemoCamera() {
   async function saveCapture(blob) {
     const roll = await savePhoto(rollId.value, blob)
     shotsRemaining.value = 5 - roll.photos.length
+    if (disposed) return
+    captureConfirmed.value = true
+    await sleep(650)
+    captureConfirmed.value = false
+    if (disposed) return
     if (shotsRemaining.value <= 0) {
       stopCamera()
       window.location.replace('/try/finished')
@@ -241,6 +247,7 @@ export function useDemoCamera() {
     uploading,
     error,
     captureFlash,
+    captureConfirmed,
     flashEnabled,
     hardwareTorchAvailable,
     cameraStarting,
