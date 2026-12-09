@@ -1,4 +1,5 @@
 <script setup>
+import { onMounted, onBeforeUnmount, nextTick } from 'vue'
 import SiteHeader from '@/components/SiteHeader.vue'
 import HeroSection from '@/components/HeroSection.vue'
 import HowItWorksBanner from '@/components/HowItWorksBanner.vue'
@@ -14,6 +15,42 @@ import SiteFooter from '@/components/SiteFooter.vue'
 import ComingSoonPage from '@/components/ComingSoonPage.vue'
 
 const SHOW_COMING_SOON = false
+
+async function scrollToInitialHash() {
+  if (!window.location.hash) return
+
+  let id
+  try {
+    id = decodeURIComponent(window.location.hash.slice(1))
+  } catch {
+    return
+  }
+
+  await nextTick()
+
+  if (document.fonts?.ready) {
+    await document.fonts.ready
+  }
+
+  requestAnimationFrame(() => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: 'instant',
+      block: 'start',
+    })
+  })
+}
+
+onMounted(() => {
+  scrollToInitialHash()
+  if (document.readyState !== 'complete') {
+    window.addEventListener('load', scrollToInitialHash, { once: true })
+  }
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('load', scrollToInitialHash)
+})
+
 </script>
 
 <template>
